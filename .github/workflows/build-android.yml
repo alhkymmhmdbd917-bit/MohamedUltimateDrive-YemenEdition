@@ -26,13 +26,13 @@ jobs:
         with:
           unityVersion: 2022.3.45f1
           targetPlatform: Android
-          androidAppBundle: false
+          allowDirtyBuild: true
           buildMethod: MohamedUltimateDrive.Editor.ProjectBuilder.BuildAndroidApk
-          buildsPath: builds
+          buildsPath: builds/Android
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MohamedUltimateDrive-Yemen-APK
+          name: MohammedUltimateDrive-Yemen-APK
           path: builds/Android/*.apk
           
