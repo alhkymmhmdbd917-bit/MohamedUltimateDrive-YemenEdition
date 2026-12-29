@@ -1,0 +1,38 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip Master Project
+        run: |
+          mkdir -p _project
+          unzip -o *MasterProject*.zip -d _project
+          cp -r _project/MohamedUltimateDrive_YemenEdition/* .
+          rm -rf _project
+
+      - name: Build Android APK with GameCI
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.45f1
+          targetPlatform: Android
+          androidAppBundle: false
+          buildMethod: MohamedUltimateDrive.Editor.ProjectBuilder.BuildAndroidApk
+          buildsPath: builds
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MohamedUltimateDrive-Yemen-APK
+          path: builds/Android/*.apk
+          
